@@ -123,3 +123,28 @@ own manager, chat history, and safety checks. Use **Reset conversation** in the
 sidebar or type `/reset` to start again with the report-ID prompt.
 No LLM or API key is required. This UI uses the existing services, not
 `app_mikin.py`. Session state is temporary, not persistent storage.
+
+## Expanded synthetic JSON dataset
+
+The notebook, terminal chat, and Streamlit app use `data/lab_reports.json` and
+`data/reference_ranges.json` (version 1.1). These contain 18 illustrative range
+entries for 17 tests and six fictional reports with 92 results. Original results
+in LAB1001 and LAB1002 are preserved and extended.
+
+| Reports | Examples |
+| --- | --- |
+| LAB1001, LAB1002 | Original patients with additional tests and mixed flags |
+| LAB1003 | All 17 tests within the supplied synthetic ranges |
+| LAB1004 | All 17 tests exactly at inclusive range boundaries |
+| LAB1005 | Alternating below-range and above-range examples |
+| LAB1006 | Seven CBC/electrolyte tests; other tests are intentionally absent |
+
+Added tests: HbA1c, Creatinine, Urea, Sodium, Potassium, Calcium, ALT, AST,
+Total Bilirubin, Albumin, Mean Corpuscular Volume (MCV), and Free T4.
+Try `What is my creatinine value?` after selecting LAB1003, or ask for a report
+summary. Restart the running chat or Streamlit server to reload changed JSON data if
+an existing manager was created before the update.
+
+All added values and ranges are illustrative coursework fixtures, not validated
+clinical intervals. Each result links to a matching range and unit. The separate
+`data.json` used by the legacy assistant has not been changed.

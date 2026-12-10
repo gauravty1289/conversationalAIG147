@@ -26,6 +26,23 @@ class IntentDetectionService:
             ]
         }
 
+        # Additional synthetic tests used by the expanded coursework dataset.
+        if test_catalog is None:
+            self.test_catalog.update(
+                {'HbA1c': ['hba1c', 'a1c', 'glycated haemoglobin', 'glycated hemoglobin'],
+                 'Creatinine': ['creatinine', 'serum creatinine'],
+                 'Urea': ['urea', 'blood urea'],
+                 'Sodium': ['sodium', 'serum sodium'],
+                 'Potassium': ['potassium', 'serum potassium'],
+                 'Calcium': ['calcium', 'serum calcium'],
+                 'ALT': ['alt', 'alanine aminotransferase', 'sgpt'],
+                 'AST': ['ast', 'aspartate aminotransferase', 'sgot'],
+                 'Total Bilirubin': ['total bilirubin', 'bilirubin'],
+                 'Albumin': ['albumin', 'serum albumin'],
+                 'Mean Corpuscular Volume': ['mean corpuscular volume', 'mcv'],
+                 'Free T4': ['free t4', 'ft4', 'free thyroxine']}
+            )
+
         # Keywords used to identify user intent.
         self.intent_patterns = {
             "DIAGNOSIS_REQUEST": [

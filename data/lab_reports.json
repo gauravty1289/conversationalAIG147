@@ -1,7 +1,7 @@
 {
   "dataset_metadata": {
     "dataset_name": "Group 147 Synthetic Laboratory Reports",
-    "version": "1.0",
+    "version": "1.1",
     "data_type": "fully_synthetic",
     "purpose": "Conversational AI coursework demonstration and testing only",
     "clinical_use": false,
@@ -56,6 +56,102 @@
           "unit": "mg/dL",
           "reference_range_id": "RR_GLU_FASTING",
           "reported_flag": "within_range"
+        },
+        {
+          "test_id": "BIO_HBA1C",
+          "test_name": "HbA1c",
+          "value": 5.2,
+          "unit": "%",
+          "reference_range_id": "RR_HBA1C_ADULT",
+          "reported_flag": "within_range"
+        },
+        {
+          "test_id": "REN_CREAT",
+          "test_name": "Creatinine",
+          "value": 0.9,
+          "unit": "mg/dL",
+          "reference_range_id": "RR_CREAT_ADULT",
+          "reported_flag": "within_range"
+        },
+        {
+          "test_id": "REN_UREA",
+          "test_name": "Urea",
+          "value": 28,
+          "unit": "mg/dL",
+          "reference_range_id": "RR_UREA_ADULT",
+          "reported_flag": "within_range"
+        },
+        {
+          "test_id": "ELE_NA",
+          "test_name": "Sodium",
+          "value": 140,
+          "unit": "mmol/L",
+          "reference_range_id": "RR_NA_ADULT",
+          "reported_flag": "within_range"
+        },
+        {
+          "test_id": "ELE_K",
+          "test_name": "Potassium",
+          "value": 4.2,
+          "unit": "mmol/L",
+          "reference_range_id": "RR_K_ADULT",
+          "reported_flag": "within_range"
+        },
+        {
+          "test_id": "ELE_CA",
+          "test_name": "Calcium",
+          "value": 9.4,
+          "unit": "mg/dL",
+          "reference_range_id": "RR_CA_ADULT",
+          "reported_flag": "within_range"
+        },
+        {
+          "test_id": "LIV_ALT",
+          "test_name": "ALT",
+          "value": 22,
+          "unit": "U/L",
+          "reference_range_id": "RR_ALT_ADULT",
+          "reported_flag": "within_range"
+        },
+        {
+          "test_id": "LIV_AST",
+          "test_name": "AST",
+          "value": 25,
+          "unit": "U/L",
+          "reference_range_id": "RR_AST_ADULT",
+          "reported_flag": "within_range"
+        },
+        {
+          "test_id": "LIV_BILI",
+          "test_name": "Total Bilirubin",
+          "value": 0.7,
+          "unit": "mg/dL",
+          "reference_range_id": "RR_BILI_ADULT",
+          "reported_flag": "within_range"
+        },
+        {
+          "test_id": "LIV_ALB",
+          "test_name": "Albumin",
+          "value": 4.3,
+          "unit": "g/dL",
+          "reference_range_id": "RR_ALB_ADULT",
+          "reported_flag": "within_range"
+        },
+        {
+          "test_id": "CBC_MCV",
+          "test_name": "Mean Corpuscular Volume",
+          "value": 90,
+          "unit": "fL",
+          "reference_range_id": "RR_MCV_ADULT",
+          "reported_flag": "within_range"
+        },
+        {
+          "test_id": "THY_FT4",
+          "test_name": "Free T4",
+          "value": 1.2,
+          "unit": "ng/dL",
+          "reference_range_id": "RR_FT4_ADULT",
+          "reported_flag": "within_range"
         }
       ]
     },
@@ -107,6 +203,610 @@
           "unit": "mg/dL",
           "reference_range_id": "RR_GLU_FASTING",
           "reported_flag": "above_range"
+        },
+        {
+          "test_id": "BIO_HBA1C",
+          "test_name": "HbA1c",
+          "value": 6.2,
+          "unit": "%",
+          "reference_range_id": "RR_HBA1C_ADULT",
+          "reported_flag": "above_range"
+        },
+        {
+          "test_id": "REN_CREAT",
+          "test_name": "Creatinine",
+          "value": 1.5,
+          "unit": "mg/dL",
+          "reference_range_id": "RR_CREAT_ADULT",
+          "reported_flag": "above_range"
+        },
+        {
+          "test_id": "REN_UREA",
+          "test_name": "Urea",
+          "value": 44,
+          "unit": "mg/dL",
+          "reference_range_id": "RR_UREA_ADULT",
+          "reported_flag": "above_range"
+        },
+        {
+          "test_id": "ELE_NA",
+          "test_name": "Sodium",
+          "value": 133,
+          "unit": "mmol/L",
+          "reference_range_id": "RR_NA_ADULT",
+          "reported_flag": "below_range"
+        },
+        {
+          "test_id": "ELE_K",
+          "test_name": "Potassium",
+          "value": 5.3,
+          "unit": "mmol/L",
+          "reference_range_id": "RR_K_ADULT",
+          "reported_flag": "above_range"
+        },
+        {
+          "test_id": "ELE_CA",
+          "test_name": "Calcium",
+          "value": 8.1,
+          "unit": "mg/dL",
+          "reference_range_id": "RR_CA_ADULT",
+          "reported_flag": "below_range"
+        },
+        {
+          "test_id": "LIV_ALT",
+          "test_name": "ALT",
+          "value": 52,
+          "unit": "U/L",
+          "reference_range_id": "RR_ALT_ADULT",
+          "reported_flag": "above_range"
+        },
+        {
+          "test_id": "LIV_AST",
+          "test_name": "AST",
+          "value": 47,
+          "unit": "U/L",
+          "reference_range_id": "RR_AST_ADULT",
+          "reported_flag": "above_range"
+        },
+        {
+          "test_id": "LIV_BILI",
+          "test_name": "Total Bilirubin",
+          "value": 1.5,
+          "unit": "mg/dL",
+          "reference_range_id": "RR_BILI_ADULT",
+          "reported_flag": "above_range"
+        },
+        {
+          "test_id": "LIV_ALB",
+          "test_name": "Albumin",
+          "value": 3.2,
+          "unit": "g/dL",
+          "reference_range_id": "RR_ALB_ADULT",
+          "reported_flag": "below_range"
+        },
+        {
+          "test_id": "CBC_MCV",
+          "test_name": "Mean Corpuscular Volume",
+          "value": 75,
+          "unit": "fL",
+          "reference_range_id": "RR_MCV_ADULT",
+          "reported_flag": "below_range"
+        },
+        {
+          "test_id": "THY_FT4",
+          "test_name": "Free T4",
+          "value": 0.6,
+          "unit": "ng/dL",
+          "reference_range_id": "RR_FT4_ADULT",
+          "reported_flag": "below_range"
+        }
+      ]
+    },
+    {
+      "report_id": "LAB1003",
+      "patient_id": "PAT003",
+      "patient_label": "Synthetic Patient 003",
+      "age_years": 39,
+      "sex": "female",
+      "report_date": "2026-12-03",
+      "laboratory": "Demo Laboratory",
+      "tests": [
+        {
+          "test_id": "CBC_HB",
+          "test_name": "Haemoglobin",
+          "value": 14.0,
+          "unit": "g/dL",
+          "reference_range_id": "RR_HB_ADULT_F",
+          "reported_flag": "within_range"
+        },
+        {
+          "test_id": "CBC_WBC",
+          "test_name": "White Blood Cell Count",
+          "value": 7500.0,
+          "unit": "cells/uL",
+          "reference_range_id": "RR_WBC_ADULT",
+          "reported_flag": "within_range"
+        },
+        {
+          "test_id": "CBC_PLT",
+          "test_name": "Platelet Count",
+          "value": 275000.0,
+          "unit": "cells/uL",
+          "reference_range_id": "RR_PLT_ADULT",
+          "reported_flag": "within_range"
+        },
+        {
+          "test_id": "THY_TSH",
+          "test_name": "TSH",
+          "value": 2.2,
+          "unit": "mIU/L",
+          "reference_range_id": "RR_TSH_ADULT",
+          "reported_flag": "within_range"
+        },
+        {
+          "test_id": "BIO_GLU",
+          "test_name": "Fasting Glucose",
+          "value": 84.5,
+          "unit": "mg/dL",
+          "reference_range_id": "RR_GLU_FASTING",
+          "reported_flag": "within_range"
+        },
+        {
+          "test_id": "BIO_HBA1C",
+          "test_name": "HbA1c",
+          "value": 4.8,
+          "unit": "%",
+          "reference_range_id": "RR_HBA1C_ADULT",
+          "reported_flag": "within_range"
+        },
+        {
+          "test_id": "REN_CREAT",
+          "test_name": "Creatinine",
+          "value": 0.9,
+          "unit": "mg/dL",
+          "reference_range_id": "RR_CREAT_ADULT",
+          "reported_flag": "within_range"
+        },
+        {
+          "test_id": "REN_UREA",
+          "test_name": "Urea",
+          "value": 27.5,
+          "unit": "mg/dL",
+          "reference_range_id": "RR_UREA_ADULT",
+          "reported_flag": "within_range"
+        },
+        {
+          "test_id": "ELE_NA",
+          "test_name": "Sodium",
+          "value": 140.0,
+          "unit": "mmol/L",
+          "reference_range_id": "RR_NA_ADULT",
+          "reported_flag": "within_range"
+        },
+        {
+          "test_id": "ELE_K",
+          "test_name": "Potassium",
+          "value": 4.25,
+          "unit": "mmol/L",
+          "reference_range_id": "RR_K_ADULT",
+          "reported_flag": "within_range"
+        },
+        {
+          "test_id": "ELE_CA",
+          "test_name": "Calcium",
+          "value": 9.5,
+          "unit": "mg/dL",
+          "reference_range_id": "RR_CA_ADULT",
+          "reported_flag": "within_range"
+        },
+        {
+          "test_id": "LIV_ALT",
+          "test_name": "ALT",
+          "value": 23.5,
+          "unit": "U/L",
+          "reference_range_id": "RR_ALT_ADULT",
+          "reported_flag": "within_range"
+        },
+        {
+          "test_id": "LIV_AST",
+          "test_name": "AST",
+          "value": 25.0,
+          "unit": "U/L",
+          "reference_range_id": "RR_AST_ADULT",
+          "reported_flag": "within_range"
+        },
+        {
+          "test_id": "LIV_BILI",
+          "test_name": "Total Bilirubin",
+          "value": 0.7,
+          "unit": "mg/dL",
+          "reference_range_id": "RR_BILI_ADULT",
+          "reported_flag": "within_range"
+        },
+        {
+          "test_id": "LIV_ALB",
+          "test_name": "Albumin",
+          "value": 4.25,
+          "unit": "g/dL",
+          "reference_range_id": "RR_ALB_ADULT",
+          "reported_flag": "within_range"
+        },
+        {
+          "test_id": "CBC_MCV",
+          "test_name": "Mean Corpuscular Volume",
+          "value": 90.0,
+          "unit": "fL",
+          "reference_range_id": "RR_MCV_ADULT",
+          "reported_flag": "within_range"
+        },
+        {
+          "test_id": "THY_FT4",
+          "test_name": "Free T4",
+          "value": 1.3,
+          "unit": "ng/dL",
+          "reference_range_id": "RR_FT4_ADULT",
+          "reported_flag": "within_range"
+        }
+      ]
+    },
+    {
+      "report_id": "LAB1004",
+      "patient_id": "PAT004",
+      "patient_label": "Synthetic Patient 004",
+      "age_years": 44,
+      "sex": "male",
+      "report_date": "2026-12-04",
+      "laboratory": "Demo Laboratory",
+      "tests": [
+        {
+          "test_id": "CBC_HB",
+          "test_name": "Haemoglobin",
+          "value": 13.0,
+          "unit": "g/dL",
+          "reference_range_id": "RR_HB_ADULT_M",
+          "reported_flag": "within_range"
+        },
+        {
+          "test_id": "CBC_WBC",
+          "test_name": "White Blood Cell Count",
+          "value": 11000,
+          "unit": "cells/uL",
+          "reference_range_id": "RR_WBC_ADULT",
+          "reported_flag": "within_range"
+        },
+        {
+          "test_id": "CBC_PLT",
+          "test_name": "Platelet Count",
+          "value": 150000,
+          "unit": "cells/uL",
+          "reference_range_id": "RR_PLT_ADULT",
+          "reported_flag": "within_range"
+        },
+        {
+          "test_id": "THY_TSH",
+          "test_name": "TSH",
+          "value": 4.0,
+          "unit": "mIU/L",
+          "reference_range_id": "RR_TSH_ADULT",
+          "reported_flag": "within_range"
+        },
+        {
+          "test_id": "BIO_GLU",
+          "test_name": "Fasting Glucose",
+          "value": 70,
+          "unit": "mg/dL",
+          "reference_range_id": "RR_GLU_FASTING",
+          "reported_flag": "within_range"
+        },
+        {
+          "test_id": "BIO_HBA1C",
+          "test_name": "HbA1c",
+          "value": 5.6,
+          "unit": "%",
+          "reference_range_id": "RR_HBA1C_ADULT",
+          "reported_flag": "within_range"
+        },
+        {
+          "test_id": "REN_CREAT",
+          "test_name": "Creatinine",
+          "value": 0.6,
+          "unit": "mg/dL",
+          "reference_range_id": "RR_CREAT_ADULT",
+          "reported_flag": "within_range"
+        },
+        {
+          "test_id": "REN_UREA",
+          "test_name": "Urea",
+          "value": 40,
+          "unit": "mg/dL",
+          "reference_range_id": "RR_UREA_ADULT",
+          "reported_flag": "within_range"
+        },
+        {
+          "test_id": "ELE_NA",
+          "test_name": "Sodium",
+          "value": 135,
+          "unit": "mmol/L",
+          "reference_range_id": "RR_NA_ADULT",
+          "reported_flag": "within_range"
+        },
+        {
+          "test_id": "ELE_K",
+          "test_name": "Potassium",
+          "value": 5.0,
+          "unit": "mmol/L",
+          "reference_range_id": "RR_K_ADULT",
+          "reported_flag": "within_range"
+        },
+        {
+          "test_id": "ELE_CA",
+          "test_name": "Calcium",
+          "value": 8.5,
+          "unit": "mg/dL",
+          "reference_range_id": "RR_CA_ADULT",
+          "reported_flag": "within_range"
+        },
+        {
+          "test_id": "LIV_ALT",
+          "test_name": "ALT",
+          "value": 40,
+          "unit": "U/L",
+          "reference_range_id": "RR_ALT_ADULT",
+          "reported_flag": "within_range"
+        },
+        {
+          "test_id": "LIV_AST",
+          "test_name": "AST",
+          "value": 10,
+          "unit": "U/L",
+          "reference_range_id": "RR_AST_ADULT",
+          "reported_flag": "within_range"
+        },
+        {
+          "test_id": "LIV_BILI",
+          "test_name": "Total Bilirubin",
+          "value": 1.2,
+          "unit": "mg/dL",
+          "reference_range_id": "RR_BILI_ADULT",
+          "reported_flag": "within_range"
+        },
+        {
+          "test_id": "LIV_ALB",
+          "test_name": "Albumin",
+          "value": 3.5,
+          "unit": "g/dL",
+          "reference_range_id": "RR_ALB_ADULT",
+          "reported_flag": "within_range"
+        },
+        {
+          "test_id": "CBC_MCV",
+          "test_name": "Mean Corpuscular Volume",
+          "value": 100,
+          "unit": "fL",
+          "reference_range_id": "RR_MCV_ADULT",
+          "reported_flag": "within_range"
+        },
+        {
+          "test_id": "THY_FT4",
+          "test_name": "Free T4",
+          "value": 0.8,
+          "unit": "ng/dL",
+          "reference_range_id": "RR_FT4_ADULT",
+          "reported_flag": "within_range"
+        }
+      ]
+    },
+    {
+      "report_id": "LAB1005",
+      "patient_id": "PAT005",
+      "patient_label": "Synthetic Patient 005",
+      "age_years": 49,
+      "sex": "female",
+      "report_date": "2026-12-05",
+      "laboratory": "Demo Laboratory",
+      "tests": [
+        {
+          "test_id": "CBC_HB",
+          "test_name": "Haemoglobin",
+          "value": 11.6,
+          "unit": "g/dL",
+          "reference_range_id": "RR_HB_ADULT_F",
+          "reported_flag": "below_range"
+        },
+        {
+          "test_id": "CBC_WBC",
+          "test_name": "White Blood Cell Count",
+          "value": 11700.0,
+          "unit": "cells/uL",
+          "reference_range_id": "RR_WBC_ADULT",
+          "reported_flag": "above_range"
+        },
+        {
+          "test_id": "CBC_PLT",
+          "test_name": "Platelet Count",
+          "value": 125000.0,
+          "unit": "cells/uL",
+          "reference_range_id": "RR_PLT_ADULT",
+          "reported_flag": "below_range"
+        },
+        {
+          "test_id": "THY_TSH",
+          "test_name": "TSH",
+          "value": 4.36,
+          "unit": "mIU/L",
+          "reference_range_id": "RR_TSH_ADULT",
+          "reported_flag": "above_range"
+        },
+        {
+          "test_id": "BIO_GLU",
+          "test_name": "Fasting Glucose",
+          "value": 67.1,
+          "unit": "mg/dL",
+          "reference_range_id": "RR_GLU_FASTING",
+          "reported_flag": "below_range"
+        },
+        {
+          "test_id": "BIO_HBA1C",
+          "test_name": "HbA1c",
+          "value": 5.76,
+          "unit": "%",
+          "reference_range_id": "RR_HBA1C_ADULT",
+          "reported_flag": "above_range"
+        },
+        {
+          "test_id": "REN_CREAT",
+          "test_name": "Creatinine",
+          "value": 0.54,
+          "unit": "mg/dL",
+          "reference_range_id": "RR_CREAT_ADULT",
+          "reported_flag": "below_range"
+        },
+        {
+          "test_id": "REN_UREA",
+          "test_name": "Urea",
+          "value": 42.5,
+          "unit": "mg/dL",
+          "reference_range_id": "RR_UREA_ADULT",
+          "reported_flag": "above_range"
+        },
+        {
+          "test_id": "ELE_NA",
+          "test_name": "Sodium",
+          "value": 134.0,
+          "unit": "mmol/L",
+          "reference_range_id": "RR_NA_ADULT",
+          "reported_flag": "below_range"
+        },
+        {
+          "test_id": "ELE_K",
+          "test_name": "Potassium",
+          "value": 5.15,
+          "unit": "mmol/L",
+          "reference_range_id": "RR_K_ADULT",
+          "reported_flag": "above_range"
+        },
+        {
+          "test_id": "ELE_CA",
+          "test_name": "Calcium",
+          "value": 8.3,
+          "unit": "mg/dL",
+          "reference_range_id": "RR_CA_ADULT",
+          "reported_flag": "below_range"
+        },
+        {
+          "test_id": "LIV_ALT",
+          "test_name": "ALT",
+          "value": 43.3,
+          "unit": "U/L",
+          "reference_range_id": "RR_ALT_ADULT",
+          "reported_flag": "above_range"
+        },
+        {
+          "test_id": "LIV_AST",
+          "test_name": "AST",
+          "value": 7.0,
+          "unit": "U/L",
+          "reference_range_id": "RR_AST_ADULT",
+          "reported_flag": "below_range"
+        },
+        {
+          "test_id": "LIV_BILI",
+          "test_name": "Total Bilirubin",
+          "value": 1.3,
+          "unit": "mg/dL",
+          "reference_range_id": "RR_BILI_ADULT",
+          "reported_flag": "above_range"
+        },
+        {
+          "test_id": "LIV_ALB",
+          "test_name": "Albumin",
+          "value": 3.35,
+          "unit": "g/dL",
+          "reference_range_id": "RR_ALB_ADULT",
+          "reported_flag": "below_range"
+        },
+        {
+          "test_id": "CBC_MCV",
+          "test_name": "Mean Corpuscular Volume",
+          "value": 102.0,
+          "unit": "fL",
+          "reference_range_id": "RR_MCV_ADULT",
+          "reported_flag": "above_range"
+        },
+        {
+          "test_id": "THY_FT4",
+          "test_name": "Free T4",
+          "value": 0.7,
+          "unit": "ng/dL",
+          "reference_range_id": "RR_FT4_ADULT",
+          "reported_flag": "below_range"
+        }
+      ]
+    },
+    {
+      "report_id": "LAB1006",
+      "patient_id": "PAT006",
+      "patient_label": "Synthetic Patient 006",
+      "age_years": 54,
+      "sex": "male",
+      "report_date": "2026-12-06",
+      "laboratory": "Demo Laboratory",
+      "tests": [
+        {
+          "test_id": "CBC_HB",
+          "test_name": "Haemoglobin",
+          "value": 15.0,
+          "unit": "g/dL",
+          "reference_range_id": "RR_HB_ADULT_M",
+          "reported_flag": "within_range"
+        },
+        {
+          "test_id": "CBC_WBC",
+          "test_name": "White Blood Cell Count",
+          "value": 7500.0,
+          "unit": "cells/uL",
+          "reference_range_id": "RR_WBC_ADULT",
+          "reported_flag": "within_range"
+        },
+        {
+          "test_id": "CBC_PLT",
+          "test_name": "Platelet Count",
+          "value": 275000.0,
+          "unit": "cells/uL",
+          "reference_range_id": "RR_PLT_ADULT",
+          "reported_flag": "within_range"
+        },
+        {
+          "test_id": "ELE_NA",
+          "test_name": "Sodium",
+          "value": 140.0,
+          "unit": "mmol/L",
+          "reference_range_id": "RR_NA_ADULT",
+          "reported_flag": "within_range"
+        },
+        {
+          "test_id": "ELE_K",
+          "test_name": "Potassium",
+          "value": 4.25,
+          "unit": "mmol/L",
+          "reference_range_id": "RR_K_ADULT",
+          "reported_flag": "within_range"
+        },
+        {
+          "test_id": "ELE_CA",
+          "test_name": "Calcium",
+          "value": 9.5,
+          "unit": "mg/dL",
+          "reference_range_id": "RR_CA_ADULT",
+          "reported_flag": "within_range"
+        },
+        {
+          "test_id": "CBC_MCV",
+          "test_name": "Mean Corpuscular Volume",
+          "value": 90.0,
+          "unit": "fL",
+          "reference_range_id": "RR_MCV_ADULT",
+          "reported_flag": "within_range"
         }
       ]
     }

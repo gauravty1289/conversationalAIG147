@@ -1,7 +1,7 @@
 {
   "guide_metadata": {
     "guide_name": "Group 147 Synthetic Reference Range Guide",
-    "version": "1.0",
+    "version": "1.1",
     "data_type": "synthetic_illustrative",
     "purpose": "Coursework demonstration of reference-range retrieval and citation",
     "clinical_use": false,
@@ -95,6 +95,186 @@
       "source": {
         "document": "Group 147 Synthetic Reference Range Guide",
         "section": "Section 3 - Basic Biochemistry",
+        "source_type": "synthetic_coursework_example"
+      }
+    },
+    {
+      "reference_range_id": "RR_HBA1C_ADULT",
+      "test_id": "BIO_HBA1C",
+      "test_name": "HbA1c",
+      "population": "Synthetic adult example",
+      "lower_bound": 4.0,
+      "upper_bound": 5.6,
+      "unit": "%",
+      "description": "HbA1c represents haemoglobin with glucose attached.",
+      "source": {
+        "document": "Group 147 Synthetic Reference Range Guide",
+        "section": "Basic Biochemistry",
+        "source_type": "synthetic_coursework_example"
+      }
+    },
+    {
+      "reference_range_id": "RR_CREAT_ADULT",
+      "test_id": "REN_CREAT",
+      "test_name": "Creatinine",
+      "population": "Synthetic adult example",
+      "lower_bound": 0.6,
+      "upper_bound": 1.2,
+      "unit": "mg/dL",
+      "description": "Creatinine is a waste product measured in blood.",
+      "source": {
+        "document": "Group 147 Synthetic Reference Range Guide",
+        "section": "Kidney Markers",
+        "source_type": "synthetic_coursework_example"
+      }
+    },
+    {
+      "reference_range_id": "RR_UREA_ADULT",
+      "test_id": "REN_UREA",
+      "test_name": "Urea",
+      "population": "Synthetic adult example",
+      "lower_bound": 15,
+      "upper_bound": 40,
+      "unit": "mg/dL",
+      "description": "Urea is a waste product formed during protein processing.",
+      "source": {
+        "document": "Group 147 Synthetic Reference Range Guide",
+        "section": "Kidney Markers",
+        "source_type": "synthetic_coursework_example"
+      }
+    },
+    {
+      "reference_range_id": "RR_NA_ADULT",
+      "test_id": "ELE_NA",
+      "test_name": "Sodium",
+      "population": "Synthetic adult example",
+      "lower_bound": 135,
+      "upper_bound": 145,
+      "unit": "mmol/L",
+      "description": "Sodium is an electrolyte involved in fluid balance.",
+      "source": {
+        "document": "Group 147 Synthetic Reference Range Guide",
+        "section": "Electrolytes",
+        "source_type": "synthetic_coursework_example"
+      }
+    },
+    {
+      "reference_range_id": "RR_K_ADULT",
+      "test_id": "ELE_K",
+      "test_name": "Potassium",
+      "population": "Synthetic adult example",
+      "lower_bound": 3.5,
+      "upper_bound": 5.0,
+      "unit": "mmol/L",
+      "description": "Potassium is an electrolyte involved in muscle and nerve function.",
+      "source": {
+        "document": "Group 147 Synthetic Reference Range Guide",
+        "section": "Electrolytes",
+        "source_type": "synthetic_coursework_example"
+      }
+    },
+    {
+      "reference_range_id": "RR_CA_ADULT",
+      "test_id": "ELE_CA",
+      "test_name": "Calcium",
+      "population": "Synthetic adult example",
+      "lower_bound": 8.5,
+      "upper_bound": 10.5,
+      "unit": "mg/dL",
+      "description": "Calcium is a mineral measured in blood.",
+      "source": {
+        "document": "Group 147 Synthetic Reference Range Guide",
+        "section": "Electrolytes",
+        "source_type": "synthetic_coursework_example"
+      }
+    },
+    {
+      "reference_range_id": "RR_ALT_ADULT",
+      "test_id": "LIV_ALT",
+      "test_name": "ALT",
+      "population": "Synthetic adult example",
+      "lower_bound": 7,
+      "upper_bound": 40,
+      "unit": "U/L",
+      "description": "Alanine aminotransferase is an enzyme measured in blood.",
+      "source": {
+        "document": "Group 147 Synthetic Reference Range Guide",
+        "section": "Liver Markers",
+        "source_type": "synthetic_coursework_example"
+      }
+    },
+    {
+      "reference_range_id": "RR_AST_ADULT",
+      "test_id": "LIV_AST",
+      "test_name": "AST",
+      "population": "Synthetic adult example",
+      "lower_bound": 10,
+      "upper_bound": 40,
+      "unit": "U/L",
+      "description": "Aspartate aminotransferase is an enzyme measured in blood.",
+      "source": {
+        "document": "Group 147 Synthetic Reference Range Guide",
+        "section": "Liver Markers",
+        "source_type": "synthetic_coursework_example"
+      }
+    },
+    {
+      "reference_range_id": "RR_BILI_ADULT",
+      "test_id": "LIV_BILI",
+      "test_name": "Total Bilirubin",
+      "population": "Synthetic adult example",
+      "lower_bound": 0.2,
+      "upper_bound": 1.2,
+      "unit": "mg/dL",
+      "description": "Bilirubin is a pigment formed during red blood cell breakdown.",
+      "source": {
+        "document": "Group 147 Synthetic Reference Range Guide",
+        "section": "Liver Markers",
+        "source_type": "synthetic_coursework_example"
+      }
+    },
+    {
+      "reference_range_id": "RR_ALB_ADULT",
+      "test_id": "LIV_ALB",
+      "test_name": "Albumin",
+      "population": "Synthetic adult example",
+      "lower_bound": 3.5,
+      "upper_bound": 5.0,
+      "unit": "g/dL",
+      "description": "Albumin is a protein found in blood.",
+      "source": {
+        "document": "Group 147 Synthetic Reference Range Guide",
+        "section": "Liver Markers",
+        "source_type": "synthetic_coursework_example"
+      }
+    },
+    {
+      "reference_range_id": "RR_MCV_ADULT",
+      "test_id": "CBC_MCV",
+      "test_name": "Mean Corpuscular Volume",
+      "population": "Synthetic adult example",
+      "lower_bound": 80,
+      "upper_bound": 100,
+      "unit": "fL",
+      "description": "Mean corpuscular volume describes the average size of red blood cells.",
+      "source": {
+        "document": "Group 147 Synthetic Reference Range Guide",
+        "section": "Complete Blood Count",
+        "source_type": "synthetic_coursework_example"
+      }
+    },
+    {
+      "reference_range_id": "RR_FT4_ADULT",
+      "test_id": "THY_FT4",
+      "test_name": "Free T4",
+      "population": "Synthetic adult example",
+      "lower_bound": 0.8,
+      "upper_bound": 1.8,
+      "unit": "ng/dL",
+      "description": "Free T4 measures the unbound portion of thyroxine in blood.",
+      "source": {
+        "document": "Group 147 Synthetic Reference Range Guide",
+        "section": "Thyroid Function",
         "source_type": "synthetic_coursework_example"
       }
     }
