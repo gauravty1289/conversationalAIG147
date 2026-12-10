@@ -1,176 +1,286 @@
-# Synthetic Lab Report Explainer (Phase I + Phase II foundation)
+# Group 147 ? Laboratory Report Explainer
 
-A runnable, standard-library Python conversational assistant. All patients, reference ranges, and reports are **synthetic**. It is not a medical device and provides no diagnosis.
+A conversational AI assignment that explains **synthetic laboratory reports**.
+Users select a report, ask about a test, and continue with short follow-up
+questions. The same Python services support a terminal interface, a notebook,
+and a simple Streamlit chat.
 
-## Run
-`python app.py`
+This project uses **rule-based NLP, not an LLM**. It needs no AI API key, model
+training, or external AI service. All patient records, results, and reference
+ranges are fictional coursework examples and must not be used for clinical decisions.
 
-## Example
-- `P001 hemoglobin=11 g/dL glucose=90 mg/dL`
-- `make hemoglobin=13 g/dL instead`
-- `save`
-- `confirm`
-- `show R-XXXXXXXX` (use the actual ID returned)
+## How we built it
 
-## Supported workflow
-- Multi-slot extraction from free text; updates across turns; reset and cancel.
-- Patient lookup in mock JSON store; range lookup and per-result source citations.
-- Validation of patient IDs, values and units; correction invalidates pending confirmation.
-- Save requires explicit confirmation, writes to mock JSON back end, returns a verifiable ID.
-- Handles missing patients/reports, multiple IDs, unit errors, simulated service failures and out-of-scope diagnostic requests.
-- `data.json` is the mock service and supplied synthetic guide; set `service_error` to `true` to test failures.
+We divided the application into small services with separate responsibilities:
 
-## Phase II extension in same GitHub repository
-Keep this code and add a web UI, tests, conversation persistence, audit logging, structured range-guide ingestion and more nuanced ambiguity handling. This deliverable is a local foundation, not a claim that a GitHub repository was modified.
+1. Store laboratory reports and reference ranges in two JSON files.
+2. Recognize report IDs, test names, and user intents using regular expressions
+   and a catalog of test aliases.
+3. Handle close spelling mistakes using Python's `difflib` string matching.
+4. Remember the active report, test, and previous task for follow-up questions.
+5. Retrieve the requested record and its linked reference range from JSON.
+6. Compare the value with the supplied limits and build a template-based explanation.
+7. Apply safety rules for diagnosis, medicine, missing data, and ambiguity.
+8. Expose the conversation through terminal input, notebook cells, or Streamlit.
 
-## Limitations
-Only three named tests and two synthetic patients are supported. Input format for results is `test=value unit`. Reference ranges are illustrative, not clinical standards. Records are local and not suitable for real patient data.
+The main tools are Python, JSON, `re`, `difflib`, `unittest`, and Streamlit.
+The service layer uses the Python standard library; Streamlit is the web UI dependency.
 
-## Conversation manager memory (notebook)
+## Project structure
 
-`conversation_manager_main.ipynb` uses `services/conversation_manager.py` and
-`services/conversation_memory.py`. This is a separate rule-based workflow from
-`app.py`; it requires no LLM, API key, database, or additional packages.
-
-Each manager automatically owns session memory containing the active report,
-current test, last intent/response, turn history, and a pending clarification.
-For example:
-
-```python
-conversation.handle_message("What is my TSH value?")  # asks for a report ID
-conversation.handle_message("LAB1001")               # answers the original value question
-conversation.handle_message("What does that mean?")  # remembers TSH and LAB1001
-conversation.handle_message("Is it normal?")         # compares the same result
-print(conversation.get_context())
-print(conversation.get_history())
-conversation.reset_conversation()                    # clears all memory
+```text
+conversationalAIG147/
+|-- README.md
+|-- requirements.txt
+|-- chat.py
+|-- streamlit_app.py
+|-- conversation_manager_main.ipynb
+|-- data/
+|   |-- lab_reports.json
+|   `-- reference_ranges.json
+|-- services/
+|   |-- conversation_manager.py
+|   |-- conversation_memory.py
+|   |-- intent_service.py
+|   |-- follow_up_service.py
+|   |-- report_service.py
+|   |-- explanation_service.py
+|   `-- safety_service.py
+`-- tests/
+    |-- test_conversation_memory.py
+    |-- test_datasets.py
+    |-- test_generic_followups.py
+    |-- test_intent_servoice.py
+    |-- test_name_service.py
+    |-- test_range_questions.py
+    |-- test_safety_service.py
+    |-- test_test_name_service.py
+    `-- test_value_questions.py
 ```
 
-A new explicit question replaces a pending clarification. A successful switch
-to another report clears the previous test; a failed request preserves the
-previous active report and test. Context/history getters return independent
-snapshots. Each manager has separate memory unless the same `ConversationMemory`
-instance is deliberately passed as its optional `memory` argument.
+Generated `__pycache__/` folders contain Python bytecode and are not source files.
 
-Memory lasts only while that instance exists. Recreating the manager, restarting
-the notebook kernel, or resetting clears it. It does not provide unrestricted
-language understanding or recall across restarts. Run the notebook from the top
-to load changed services; the final reset cell deliberately clears the example
-conversation.
+### Current layout issues
 
-Run checks with `python -m unittest discover -v`.
+The tree above reflects the files currently on disk. Two import issues must be
+resolved before the app and full test suite can run:
 
-## Safety and validation
+- `tests/test_name_service.py` contains the **application's `TestNameService` class**,
+  not unit tests. Its intended location is `services/test_name_service.py`, which
+  is the path imported by the conversation manager and spelling tests. Move it
+  back to that location.
+- `tests/test_intent_servoice.py` is a print-based intent demonstration. Its import
+  should be `from services.intent_service import IntentDetectionService`, rather
+  than `from intent_service import IntentDetectionService`. The filename also
+  contains a spelling mistake, but the import is what prevents execution.
 
-`services/safety_service.py` centralizes the notebook manager's deterministic
-safety rules. `ConversationManager` creates it automatically; callers may inject
-one with the optional `safety_service` argument.
+These issues were found while checking this documentation. The commands below
+assume the imports have been corrected. No application files were changed as
+part of this README update.
 
-| Situation | Behaviour |
+## What each application file does
+
+| File | Responsibility |
 | --- | --- |
-| Diagnosis request | Politely declines and directs the user to a qualified professional. |
-| Medicine or dose request | Does not prescribe or suggest a dose. |
-| Test missing from report | Returns `unavailable` and explains that the report has no such test. |
-| Reference range missing | Returns `incomplete_data`; does not generate a comparison or range. |
-| Several possible tests or a vague test name | Returns `needs_clarification` and asks for a specific test. |
-| Unrelated question | Explains the laboratory-report assistant's scope. |
-| Explicit correction | Updates the selected report/test and retrieves again. |
+| `chat.py` | Builds the manager, formats responses, and runs the terminal chat loop. Also exposes `run_chat()` for notebook use. |
+| `streamlit_app.py` | Displays chat messages, prompts for a report ID, keeps the manager in each browser session, and provides a reset button. |
+| `conversation_manager_main.ipynb` | Demonstrates service initialization, a multi-turn conversation, context/history inspection, memory, and reset. |
+| `requirements.txt` | Declares the Streamlit dependency for the browser interface. |
+| `data/lab_reports.json` | Stores fictional patient/report metadata and measured test results. |
+| `data/reference_ranges.json` | Stores reference IDs, limits, units, test descriptions, and synthetic source information. |
 
-Correction examples after asking about TSH in LAB1001:
-`Actually haemoglobin`, `Not haemoglobin, TSH instead`, and `I meant LAB1002`.
-Corrections select existing dataset records; they do not overwrite measured lab
-values. An unavailable corrected test or invalid report preserves the previous
-working context. For a request naming several tests, the assistant asks the user
-to choose one before retrieval. Respond with its test name to continue.
+### Services
 
-These are assignment-level phrase rules, with tests in `test_safety_service.py`;
-they do not understand every possible wording. The separate `app.py` workflow
-is unchanged.
+| File | Responsibility |
+| --- | --- |
+| `services/conversation_manager.py` | Coordinates safety, intent detection, spelling resolution, context, retrieval, responses, and history. Main entry point: `handle_message()`. |
+| `services/conversation_memory.py` | Stores the current report/test, last intent/response, turn history, and pending clarification. Provides reset and independent context/history snapshots. |
+| `services/intent_service.py` | Extracts IDs such as `LAB1001`, recognizes test aliases, and classifies requests such as values, definitions, ranges, thresholds, summaries, and report changes. |
+| `services/follow_up_service.py` | Interprets short follow-ups and carries the previous task to a newly named test, such as `and haemoglobin?`. |
+| `services/report_service.py` | Loads and validates JSON, retrieves tests and ranges, checks units, computes range status, and raises specific missing-data errors. |
+| `services/explanation_service.py` | Builds readable test explanations, classifications, report summaries, and disclaimers from retrieved records. |
+| `services/safety_service.py` | Declines diagnosis/prescription requests, handles corrections, asks about ambiguous tests, explains scope, and translates missing-data errors. |
+| `tests/test_name_service.py` ? intended as `services/test_name_service.py` | Matches test names and suggests confident spelling corrections. Unknown or ambiguous names must not silently reuse the previous test. |
 
-## Interactive conversation manager
+### Test and demonstration files
 
-Run `python chat.py` from the project folder for a plain text chat using the
-conversation manager, session memory, and safety service. No extra packages are
-needed. The chat first asks for a report ID and shows `LAB1001` as an example.
-After a valid ID is selected, ask `What is my TSH value?`, then
-`What does that mean?` or `Is it normal?`. Invalid IDs are rejected; `/reset`
-asks for a report ID again.
+| File under `tests/` | What it checks |
+| --- | --- |
+| `test_conversation_memory.py` | Report/test memory, pending clarification, reset, session separation, and context snapshots. Also supplies the manager helper used by other tests. |
+| `test_datasets.py` | Unique IDs, matching test/range links, units, flags, boundaries, and recognition of new tests. |
+| `test_generic_followups.py` | Follow-up tasks across multiple tests, switching subjects, and missing-context behavior. |
+| `test_range_questions.py` | Distinguishes definitions, reference ranges, thresholds, and result comparisons. |
+| `test_safety_service.py` | Refusals, missing tests/ranges, ambiguous names, scope, and corrections. |
+| `test_test_name_service.py` | Spelling suggestions, uncertain matches, and prevention of stale-test answers. |
+| `test_value_questions.py` | Short value requests, selected-report values, and contextual value follow-ups. |
+| `test_intent_servoice.py` | Prints intent-detection examples; it is a manual demonstration, not an assertion-based unit test. |
+| `test_name_service.py` | Misplaced application service; see the layout note above. |
 
-Commands: `/help`, `/context`, `/history`, `/reset`, and `/exit`.
-Ctrl+C also exits. Memory is kept only for the current session.
+## How a message is processed
 
-To interact from a notebook cell:
-
-```python
-from chat import run_chat
-run_chat()
+```text
+Terminal / Notebook / Streamlit
+              |
+              v
+     ConversationManager
+              |
+              +--> Safety checks and correction parsing
+              +--> Test-name matching / spelling suggestions
+              +--> Intent and follow-up interpretation
+              +--> Resolve report and test from session memory
+              +--> Retrieve JSON result and reference range
+              +--> Build the requested explanation or summary
+              +--> Save response and conversation history
+              |
+              v
+       Display the answer
 ```
 
-To continue with the notebook's existing conversation and its memory instead,
-use `run_chat(conversation)`. Report summaries display each test explanation.
+For example, after selecting `LAB1001`:
 
-## Streamlit chat
+| User message | Interpretation |
+| --- | --- |
+| `What is TSH?` | Retrieve the description and remember TSH as the current test. |
+| `its value` | Retrieve TSH's measured value from the selected report. |
+| `its range` | Show TSH's supplied reference interval. |
+| `what are its thresholds?` | Explain the lower and upper reference limits. |
+| `is it normal?` | Compare the measured value with the supplied limits. |
+| `and haemoglobin?` | Repeat the preceding task for Haemoglobin and update the current test. |
+| `himoglobin range` | Suggest Haemoglobin and show its range when the spelling match is confident. |
+| `Actually creatinine` | Change the selected test and retrieve fresh data. |
+
+An unknown explicit test name asks for clarification instead of answering about
+the previous test. These are phrase-based rules, so not every possible wording
+is understood.
+
+## Setup and running
+
+Use a recent Python version supporting `str | None` annotations (Python 3.10+).
+Run commands from the project root. Resolve the layout issues above first.
+
+### Streamlit interface
 
 ```powershell
 python -m pip install -r requirements.txt
 python -m streamlit run streamlit_app.py
 ```
 
-Open the local URL shown in the terminal. Enter `LAB1001` first; the app validates
-it before accepting questions. Then ask `What is my TSH value?`, follow up with
-`Is it normal?`, or try `Actually haemoglobin`. Each browser session keeps its
-own manager, chat history, and safety checks. Use **Reset conversation** in the
-sidebar or type `/reset` to start again with the report-ID prompt.
-No LLM or API key is required. This UI uses the existing services, not
-`app_mikin.py`. Session state is temporary, not persistent storage.
+Open the local URL printed in the terminal. The app asks for a report ID and
+shows `LAB1001` as an example. It validates the ID before accepting questions.
+The sidebar shows the active report/test and a **Reset conversation** button.
+Typing `/reset` also clears the session and returns to the report-ID prompt.
 
-## Expanded synthetic JSON dataset
+### Terminal interface
 
-The notebook, terminal chat, and Streamlit app use `data/lab_reports.json` and
-`data/reference_ranges.json` (version 1.1). These contain 18 illustrative range
-entries for 17 tests and six fictional reports with 92 results. Original results
-in LAB1001 and LAB1002 are preserved and extended.
+```powershell
+python chat.py
+```
 
-| Reports | Examples |
+Enter `LAB1001`, then a question such as `What is my TSH value?`.
+The terminal interface does not require Streamlit.
+
+| Command | Action |
 | --- | --- |
-| LAB1001, LAB1002 | Original patients with additional tests and mixed flags |
-| LAB1003 | All 17 tests within the supplied synthetic ranges |
-| LAB1004 | All 17 tests exactly at inclusive range boundaries |
-| LAB1005 | Alternating below-range and above-range examples |
-| LAB1006 | Seven CBC/electrolyte tests; other tests are intentionally absent |
+| `/help` | Show examples and available commands. |
+| `/context` | Show the active report, test, and last intent. |
+| `/history` | Show the current session's conversation. |
+| `/reset` | Clear memory and ask for a report ID again. |
+| `/exit`, `exit`, `quit` | End the chat. Ctrl+C also exits. |
 
-Added tests: HbA1c, Creatinine, Urea, Sodium, Potassium, Calcium, ALT, AST,
-Total Bilirubin, Albumin, Mean Corpuscular Volume (MCV), and Free T4.
-Try `What is my creatinine value?` after selecting LAB1003, or ask for a report
-summary. Restart the running chat or Streamlit server to reload changed JSON data if
-an existing manager was created before the update.
+### Notebook interface
 
-All added values and ranges are illustrative coursework fixtures, not validated
-clinical intervals. Each result links to a matching range and unit. The separate
-`data.json` used by the legacy assistant has not been changed.
+Open `conversation_manager_main.ipynb` in a Jupyter-compatible environment and
+run cells from the top. The notebook demonstrates the services directly; its
+final reset cell intentionally clears memory.
 
-## Test-name spelling suggestions
+For interactive input in a notebook cell:
 
-`services/test_name_service.py` uses the configured test catalog and Python's
-standard-library string matching. For a confident spelling match, such as
-`himoglobin range`, the manager asks `Are you asking about Haemoglobin?` and
-shows the requested details from the selected report. It works with other test
-names too, rather than a hardcoded list of spelling mistakes.
+```python
+from chat import run_chat
+run_chat()
+```
 
-Weak or ambiguous matches ask for clarification without retrieving the previous
-test. Pronoun follow-ups such as `Is it normal?` still reuse the current test.
-Short abbreviations require an exact match to avoid guessing. Restart the
-running app after code changes.
+Use `run_chat(conversation)` to reuse an existing notebook manager and its memory.
+A Jupyter environment is needed to run notebook cells; it is not included in
+`requirements.txt`.
 
-## Generic follow-ups
+## Data structure and available reports
 
-`services/follow_up_service.py` interprets common short follow-ups for any
-recognized current test: `its value`, `show its range`, `what are its thresholds?`,
-`is that high?`, `what does it mean?`, `explain it`, `tell me more`,
-`its definition`, and `repeat that`. After `TSH range`, `and haemoglobin?`
-requests the same task for Haemoglobin; subsequent pronouns refer to Haemoglobin.
-Missing context asks for clarification, and unknown explicit names are not
-silently replaced with the previous test. Safety refusals retain priority.
-This remains a phrase-based assignment implementation, not unrestricted natural
-language understanding. Regression coverage includes multiple test names and
-reset/no-context cases in `test_generic_followups.py`.
+The JSON dataset is version 1.1, with **six reports, 17 distinct tests,
+18 reference-range entries, and 92 results**. Haemoglobin has separate synthetic
+male/female range entries.
+
+| Report | Dataset example |
+| --- | --- |
+| `LAB1001`, `LAB1002` | Full panels with a mixture of result classifications. |
+| `LAB1003` | All 17 results within their supplied reference ranges. |
+| `LAB1004` | Results exactly on lower or upper boundaries. |
+| `LAB1005` | Alternating below-range and above-range results. |
+| `LAB1006` | Seven CBC/electrolyte results; other tests are intentionally absent. |
+
+Tests: Haemoglobin, White Blood Cell Count, Platelet Count, TSH, Fasting Glucose,
+HbA1c, Creatinine, Urea, Sodium, Potassium, Calcium, ALT, AST, Total Bilirubin,
+Albumin, Mean Corpuscular Volume, and Free T4.
+
+`lab_reports.json` contains a top-level `reports` list. Each report contains
+metadata and a `tests` list. A test stores its `test_id`, `test_name`, `value`,
+`unit`, `reference_range_id`, and `reported_flag`.
+
+`reference_ranges.json` contains a `reference_ranges` list. Each entry stores
+its ID, test identity, population, numeric lower/upper bounds, unit, description,
+and synthetic source citation. The result's `reference_range_id` links the two
+files. The report service calculates classification from the numeric bounds;
+it retains the supplied flag separately.
+
+Boundaries are inclusive: a value equal to either limit is within range.
+Reference limits are not diagnostic cutoffs. All values and source labels are
+illustrative coursework fixtures, not validated medical guidance.
+
+To extend the dataset, add a range entry, link a report test to its ID, keep units
+consistent, and add the test's canonical name/aliases to `IntentDetectionService`.
+Restart the app after changing code or JSON: resetting a conversation clears
+memory but does not reload already-loaded datasets.
+
+## Memory and safety
+
+Memory is temporary and belongs to one manager instance. Streamlit keeps a
+separate manager per browser session. Recreating the manager, resetting it, or
+restarting the process clears conversation context; there is no persistent
+conversation database.
+
+| Situation | Behavior |
+| --- | --- |
+| Diagnosis request | Politely declines to diagnose. |
+| Medicine or dose request | Does not prescribe or recommend doses. |
+| Missing test | Explains that the test is unavailable in the selected report. |
+| Missing reference range | Does not invent a range or generate a comparison. |
+| Ambiguous test | Asks which test the user means. |
+| Unrelated question | Explains the laboratory-report assistant's scope. |
+| Correction | Updates the selected report/test and retrieves again. |
+
+A successful report switch clears the previous test. A failed report/test
+request preserves the previous working context. Corrections select existing
+records; they do not edit measured laboratory values in JSON.
+
+## Running checks
+
+After resolving the two import issues documented above:
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+Use `-s tests` because the test files are now under that directory. The intent
+demonstration prints examples; the other test modules contain assertions.
+At the time of this README update, discovery fails on the documented missing
+service import and outdated demo import, so the current checkout must not be
+reported as passing until those are corrected.
+
+## Assignment limitations
+
+- Rule-based NLP and template responses; no LLM or unrestricted language understanding.
+- Local synthetic JSON records; no real laboratory integration or patient authentication.
+- No diagnosis, treatment recommendations, or prescription generation.
+- No persistent chat storage or training from conversation history.
+- Fuzzy matching helps with close spellings but asks for clarification when uncertain.
+- Multi-test requests ask the user to select a test before answering.
