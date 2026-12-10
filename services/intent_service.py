@@ -92,7 +92,7 @@ class IntentDetectionService:
             ],
             "REFERENCE_RANGE": [
                 r"\b(?:what|show|tell|give).*\brange\b",
-                r"\b(?:reference|normal) range\b"
+                r"\brange\b"
             ],
             "TEST_DEFINITION": [
                 r"\bwhat is\b",

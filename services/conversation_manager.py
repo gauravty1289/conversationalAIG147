@@ -2,6 +2,7 @@ from services.report_service import DataServiceError
 
 from services.conversation_memory import ConversationMemory
 from services.safety_service import SafetyService
+from services.test_name_service import TestNameService
 
 
 class ConversationManager:
@@ -168,6 +169,36 @@ class ConversationManager:
         if correction:
             user_message = correction
 
+        # Resolve explicit misspellings before allowing contextual test reuse.
+        user_message, spelling_suggestions, unknown_words = TestNameService(
+            self.intent_service.test_catalog
+        ).resolve(user_message)
+        requested_intent = self.intent_service.detect_intent(user_message)
+        test_intents = (
+            "TEST_VALUE", "TEST_DEFINITION", "REFERENCE_RANGE",
+            "RANGE_THRESHOLDS", "RANGE_COMPARISON", "RESULT_EXPLANATION"
+        )
+        if unknown_words and (
+            requested_intent in test_intents
+            or self.intent_service.extract_tests(user_message)
+            or "range" in user_message.lower()
+        ):
+            response = {
+                "status": "needs_clarification",
+                "intent": requested_intent,
+                "report_id": self.context["current_report_id"],
+                "test_name": None,
+                "message": "I could not confidently identify the test name: "
+                    + ", ".join(unknown_words)
+                    + ". Please enter a specific test name, for example Haemoglobin or TSH.",
+            }
+            self.memory.pending_request = {
+                "intent": requested_intent if requested_intent in test_intents else "RESULT_EXPLANATION",
+                "test_names": [],
+            }
+            self.save_history(original_message, response)
+            return response
+
         # Step A: Detect intent
         intent_result = self.intent_service.process(
             user_message,
@@ -266,6 +297,13 @@ class ConversationManager:
             test_name=test_name,
             intent_result=intent_result
         )
+
+        if spelling_suggestions:
+            response["message"] = (
+                "Are you asking about " + " or ".join(spelling_suggestions)
+                + "? " + response["message"]
+            )
+            response["suggested_tests"] = spelling_suggestions
 
         # Step G: Save response in context and history
         response["intent"] = intent
