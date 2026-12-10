@@ -85,6 +85,15 @@ class IntentDetectionService:
                 r"\bwhat was my\b"
             ],
             
+            "RANGE_THRESHOLDS": [
+                r"\bthresholds?\b",
+                r"\bcut[ -]?offs?\b",
+                r"\b(?:lower|upper) (?:limit|bound)\b"
+            ],
+            "REFERENCE_RANGE": [
+                r"\b(?:what|show|tell|give).*\brange\b",
+                r"\b(?:reference|normal) range\b"
+            ],
             "TEST_DEFINITION": [
                 r"\bwhat is\b",
                 r"\bwhat does .* mean\b",
@@ -98,8 +107,6 @@ class IntentDetectionService:
                 r"\bis .* high\b",
                 r"\bis .* low\b",
                 r"\bwithin (?:the )?range\b",
-                r"\breference range\b",
-                r"\bnormal range\b",
                 r"\bout of range\b",
                 r"\babove range\b",
                 r"\bbelow range\b"
@@ -132,8 +139,10 @@ class IntentDetectionService:
             "SAVE_SUMMARY",
             "REPORT_SUMMARY",
             "TEST_VALUE",
-            "TEST_DEFINITION",
+            "RANGE_THRESHOLDS",
             "RANGE_COMPARISON",
+            "REFERENCE_RANGE",
+            "TEST_DEFINITION",
             "RESULT_EXPLANATION"
         ]
 
@@ -311,6 +320,8 @@ class IntentDetectionService:
                     "TEST_DEFINITION",
                     "TEST_VALUE",
                     "RANGE_COMPARISON",
+                    "REFERENCE_RANGE",
+                    "RANGE_THRESHOLDS",
                     "RESULT_EXPLANATION"
                 ]
                 and not test_names

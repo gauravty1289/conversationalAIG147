@@ -75,6 +75,8 @@ class ConversationManager:
             "FOLLOW_UP",
             "RESULT_EXPLANATION",
             "RANGE_COMPARISON",
+            "REFERENCE_RANGE",
+            "RANGE_THRESHOLDS",
             "TEST_VALUE"
         ]
 
@@ -310,7 +312,8 @@ class ConversationManager:
 
         supported = (
             "CHANGE_REPORT", "REPORT_SUMMARY", "TEST_DEFINITION",
-            "TEST_VALUE", "RESULT_EXPLANATION", "RANGE_COMPARISON"
+            "TEST_VALUE", "RESULT_EXPLANATION", "RANGE_COMPARISON",
+            "REFERENCE_RANGE", "RANGE_THRESHOLDS"
         )
         if intent not in supported:
             return self.safety_service.scope_response()
@@ -346,6 +349,31 @@ class ConversationManager:
                 }
 
             data = self.report_service.get_result_with_reference(report_id, test_name)
+            if intent in ("REFERENCE_RANGE", "RANGE_THRESHOLDS"):
+                reference = data["reference_range"]
+                lower = reference["lower_bound"]
+                upper = reference["upper_bound"]
+                unit = reference["unit"]
+                if intent == "REFERENCE_RANGE":
+                    message = (
+                        f"The supplied reference range for {test_name} is "
+                        f"{lower:g}-{upper:g} {unit}, including both limits."
+                    )
+                else:
+                    message = (
+                        f"For {test_name}, the lower threshold is {lower:g} {unit} "
+                        f"and the upper threshold is {upper:g} {unit}. "
+                        f"Values below {lower:g} are below range; values above "
+                        f"{upper:g} are above range. Values equal to either "
+                        "threshold are within range. These are the supplied "
+                        "reference limits, not diagnostic cutoffs."
+                    )
+                return {
+                    "status": "success",
+                    "message": message + " These are synthetic coursework values.",
+                    "data": data,
+                }
+
             if intent == "TEST_DEFINITION":
                 return {
                     "status": "success",
