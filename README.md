@@ -161,3 +161,16 @@ Weak or ambiguous matches ask for clarification without retrieving the previous
 test. Pronoun follow-ups such as `Is it normal?` still reuse the current test.
 Short abbreviations require an exact match to avoid guessing. Restart the
 running app after code changes.
+
+## Generic follow-ups
+
+`services/follow_up_service.py` interprets common short follow-ups for any
+recognized current test: `its value`, `show its range`, `what are its thresholds?`,
+`is that high?`, `what does it mean?`, `explain it`, `tell me more`,
+`its definition`, and `repeat that`. After `TSH range`, `and haemoglobin?`
+requests the same task for Haemoglobin; subsequent pronouns refer to Haemoglobin.
+Missing context asks for clarification, and unknown explicit names are not
+silently replaced with the previous test. Safety refusals retain priority.
+This remains a phrase-based assignment implementation, not unrestricted natural
+language understanding. Regression coverage includes multiple test names and
+reset/no-context cases in `test_generic_followups.py`.

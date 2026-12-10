@@ -74,6 +74,7 @@ class ConversationManager:
         # Use the previous test for follow-up questions
         follow_up_intents = [
             "FOLLOW_UP",
+            "TEST_DEFINITION",
             "RESULT_EXPLANATION",
             "RANGE_COMPARISON",
             "REFERENCE_RANGE",

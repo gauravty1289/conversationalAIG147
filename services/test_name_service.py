@@ -17,7 +17,8 @@ class TestNameService:
         report use switch select load change entire whole summary all overall
         how much have i can you elaborate with at blood serum instead not
         yes no than equal including compare comparison its them those these
-        definition define meaning fasting count function panel""".split())
+        definition description define meaning fasting count function panel
+        repeat say again their they s""".split())
 
     def __init__(self, catalog):
         self.catalog = catalog
@@ -38,6 +39,8 @@ class TestNameService:
         for alias, name in aliases:
             remaining = re.sub(r"(?<![a-z0-9])" + re.escape(alias) + r"(?![a-z0-9])", " ", remaining)
 
+        # Possessives in follow-ups ("that test's value") are not new names.
+        remaining = re.sub(r"(?<=\w)['?]s\b", "", remaining)
         words = re.findall(r"[a-z0-9]+", remaining)
         suggestions = []
         unknown = []

@@ -1,5 +1,6 @@
 
 import re
+from services.follow_up_service import FollowUpService
 from typing import Optional
 
 
@@ -22,7 +23,7 @@ class IntentDetectionService:
                 "tsh", "thyroid stimulating hormone"
             ],
             "Fasting Glucose": [
-                "fasting glucose", "glucose", "blood sugar"
+                "fasting glucose", "glucose", "blood sugar", "sugar"
             ]
         }
 
@@ -78,6 +79,7 @@ class IntentDetectionService:
             ],
 
             "TEST_VALUE": [
+                r"^(?:(?:what (?:is|was)|show(?: me)?|tell me) )?(?:(?:its|their|that|this|the|previous)(?: test(?:'s)?)? )?(?:value|result|level)s?[?.!]*$",
                 r"\bwhat is my .* value\b",
                 r"\bshow my .* result\b",
                 r"\bmy .* level\b",
@@ -273,6 +275,12 @@ class IntentDetectionService:
 
         # A report ID identifies the data; it does not imply a switch command.
         intent = self.detect_intent(text)
+        contextual_intent = FollowUpService.detect(text, context, test_names)
+        if contextual_intent and intent not in (
+            "DIAGNOSIS_REQUEST", "MEDICATION_REQUEST", "CHANGE_REPORT",
+            "SAVE_SUMMARY", "REPORT_SUMMARY"
+        ):
+            intent = contextual_intent
         # Short requests such as 'TSH report value' are valid value queries.
         # Keep explicit range, safety, and summary intents ahead of this rule.
         if (
@@ -284,7 +292,7 @@ class IntentDetectionService:
             intent = "TEST_VALUE"
         if intent == "UNKNOWN" and report_id and not test_names:
             intent = "CHANGE_REPORT"
-        if self.detect_follow_up(text, context) and intent in (
+        if not contextual_intent and self.detect_follow_up(text, context) and intent in (
             "UNKNOWN", "TEST_DEFINITION"
         ):
             intent = "FOLLOW_UP"
