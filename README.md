@@ -148,3 +148,16 @@ an existing manager was created before the update.
 All added values and ranges are illustrative coursework fixtures, not validated
 clinical intervals. Each result links to a matching range and unit. The separate
 `data.json` used by the legacy assistant has not been changed.
+
+## Test-name spelling suggestions
+
+`services/test_name_service.py` uses the configured test catalog and Python's
+standard-library string matching. For a confident spelling match, such as
+`himoglobin range`, the manager asks `Are you asking about Haemoglobin?` and
+shows the requested details from the selected report. It works with other test
+names too, rather than a hardcoded list of spelling mistakes.
+
+Weak or ambiguous matches ask for clarification without retrieving the previous
+test. Pronoun follow-ups such as `Is it normal?` still reuse the current test.
+Short abbreviations require an exact match to avoid guessing. Restart the
+running app after code changes.

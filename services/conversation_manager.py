@@ -182,6 +182,7 @@ class ConversationManager:
             requested_intent in test_intents
             or self.intent_service.extract_tests(user_message)
             or "range" in user_message.lower()
+            or self.intent_service.detect_follow_up(user_message, self.context)
         ):
             response = {
                 "status": "needs_clarification",
@@ -204,6 +205,10 @@ class ConversationManager:
             user_message,
             context=self.context
         )
+
+        if spelling_suggestions and intent_result.get("intent") == "UNKNOWN":
+            intent_result["intent"] = "RESULT_EXPLANATION"
+            intent_result["test_names"] = self.intent_service.extract_tests(user_message)
 
         # Resume only a short entity answer to our last clarification.
         # A fresh, explicit question always takes precedence.

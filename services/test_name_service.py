@@ -51,8 +51,6 @@ class TestNameService:
             # Try multiword aliases before a single misspelled word.
             for size in range(min(4, len(words) - index), 0, -1):
                 tokens = words[index:index + size]
-                if any(w in self.QUESTION_WORDS for w in tokens):
-                    continue
                 phrase = " ".join(tokens)
                 if len(phrase) < 4:
                     continue
