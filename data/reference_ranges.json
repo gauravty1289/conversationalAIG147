@@ -1,0 +1,102 @@
+{
+  "guide_metadata": {
+    "guide_name": "Group 147 Synthetic Reference Range Guide",
+    "version": "1.0",
+    "data_type": "synthetic_illustrative",
+    "purpose": "Coursework demonstration of reference-range retrieval and citation",
+    "clinical_use": false,
+    "note": "These are invented teaching values for software testing, not validated medical reference intervals. Replace them with the reference-range guide supplied by your course or a properly sourced laboratory guide before making claims about real results."
+  },
+  "reference_ranges": [
+    {
+      "reference_range_id": "RR_HB_ADULT_F",
+      "test_id": "CBC_HB",
+      "test_name": "Haemoglobin",
+      "population": "Synthetic adult female example",
+      "lower_bound": 12.0,
+      "upper_bound": 16.0,
+      "unit": "g/dL",
+      "description": "Haemoglobin is a protein in red blood cells that carries oxygen.",
+      "source": {
+        "document": "Group 147 Synthetic Reference Range Guide",
+        "section": "Section 1 - Complete Blood Count",
+        "source_type": "synthetic_coursework_example"
+      }
+    },
+    {
+      "reference_range_id": "RR_HB_ADULT_M",
+      "test_id": "CBC_HB",
+      "test_name": "Haemoglobin",
+      "population": "Synthetic adult male example",
+      "lower_bound": 13.0,
+      "upper_bound": 17.0,
+      "unit": "g/dL",
+      "description": "Haemoglobin is a protein in red blood cells that carries oxygen.",
+      "source": {
+        "document": "Group 147 Synthetic Reference Range Guide",
+        "section": "Section 1 - Complete Blood Count",
+        "source_type": "synthetic_coursework_example"
+      }
+    },
+    {
+      "reference_range_id": "RR_WBC_ADULT",
+      "test_id": "CBC_WBC",
+      "test_name": "White Blood Cell Count",
+      "population": "Synthetic adult example",
+      "lower_bound": 4000,
+      "upper_bound": 11000,
+      "unit": "cells/uL",
+      "description": "White blood cells are part of the immune system and help the body respond to infections and other immune challenges.",
+      "source": {
+        "document": "Group 147 Synthetic Reference Range Guide",
+        "section": "Section 1 - Complete Blood Count",
+        "source_type": "synthetic_coursework_example"
+      }
+    },
+    {
+      "reference_range_id": "RR_PLT_ADULT",
+      "test_id": "CBC_PLT",
+      "test_name": "Platelet Count",
+      "population": "Synthetic adult example",
+      "lower_bound": 150000,
+      "upper_bound": 400000,
+      "unit": "cells/uL",
+      "description": "Platelets are blood components that help with clot formation.",
+      "source": {
+        "document": "Group 147 Synthetic Reference Range Guide",
+        "section": "Section 1 - Complete Blood Count",
+        "source_type": "synthetic_coursework_example"
+      }
+    },
+    {
+      "reference_range_id": "RR_TSH_ADULT",
+      "test_id": "THY_TSH",
+      "test_name": "TSH",
+      "population": "Synthetic adult example",
+      "lower_bound": 0.4,
+      "upper_bound": 4.0,
+      "unit": "mIU/L",
+      "description": "Thyroid-stimulating hormone (TSH) is produced by the pituitary gland and helps regulate thyroid activity.",
+      "source": {
+        "document": "Group 147 Synthetic Reference Range Guide",
+        "section": "Section 2 - Thyroid Function",
+        "source_type": "synthetic_coursework_example"
+      }
+    },
+    {
+      "reference_range_id": "RR_GLU_FASTING",
+      "test_id": "BIO_GLU",
+      "test_name": "Fasting Glucose",
+      "population": "Synthetic adult example",
+      "lower_bound": 70,
+      "upper_bound": 99,
+      "unit": "mg/dL",
+      "description": "Fasting glucose is the amount of glucose measured in blood after a specified fasting period.",
+      "source": {
+        "document": "Group 147 Synthetic Reference Range Guide",
+        "section": "Section 3 - Basic Biochemistry",
+        "source_type": "synthetic_coursework_example"
+      }
+    }
+  ]
+}

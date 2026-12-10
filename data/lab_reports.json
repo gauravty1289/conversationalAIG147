@@ -1,0 +1,114 @@
+{
+  "dataset_metadata": {
+    "dataset_name": "Group 147 Synthetic Laboratory Reports",
+    "version": "1.0",
+    "data_type": "fully_synthetic",
+    "purpose": "Conversational AI coursework demonstration and testing only",
+    "clinical_use": false,
+    "note": "All patient identifiers, dates, and results are fictional. Values are illustrative and must not be used for clinical decisions."
+  },
+  "reports": [
+    {
+      "report_id": "LAB1001",
+      "patient_id": "PAT001",
+      "patient_label": "Synthetic Patient 001",
+      "age_years": 35,
+      "sex": "female",
+      "report_date": "2026-12-01",
+      "laboratory": "Demo Laboratory",
+      "tests": [
+        {
+          "test_id": "CBC_HB",
+          "test_name": "Haemoglobin",
+          "value": 13.5,
+          "unit": "g/dL",
+          "reference_range_id": "RR_HB_ADULT_F",
+          "reported_flag": "within_range"
+        },
+        {
+          "test_id": "CBC_WBC",
+          "test_name": "White Blood Cell Count",
+          "value": 7500,
+          "unit": "cells/uL",
+          "reference_range_id": "RR_WBC_ADULT",
+          "reported_flag": "within_range"
+        },
+        {
+          "test_id": "CBC_PLT",
+          "test_name": "Platelet Count",
+          "value": 250000,
+          "unit": "cells/uL",
+          "reference_range_id": "RR_PLT_ADULT",
+          "reported_flag": "within_range"
+        },
+        {
+          "test_id": "THY_TSH",
+          "test_name": "TSH",
+          "value": 5.8,
+          "unit": "mIU/L",
+          "reference_range_id": "RR_TSH_ADULT",
+          "reported_flag": "above_range"
+        },
+        {
+          "test_id": "BIO_GLU",
+          "test_name": "Fasting Glucose",
+          "value": 92,
+          "unit": "mg/dL",
+          "reference_range_id": "RR_GLU_FASTING",
+          "reported_flag": "within_range"
+        }
+      ]
+    },
+    {
+      "report_id": "LAB1002",
+      "patient_id": "PAT002",
+      "patient_label": "Synthetic Patient 002",
+      "age_years": 42,
+      "sex": "male",
+      "report_date": "2026-12-02",
+      "laboratory": "Demo Laboratory",
+      "tests": [
+        {
+          "test_id": "CBC_HB",
+          "test_name": "Haemoglobin",
+          "value": 11.2,
+          "unit": "g/dL",
+          "reference_range_id": "RR_HB_ADULT_M",
+          "reported_flag": "below_range"
+        },
+        {
+          "test_id": "CBC_WBC",
+          "test_name": "White Blood Cell Count",
+          "value": 9800,
+          "unit": "cells/uL",
+          "reference_range_id": "RR_WBC_ADULT",
+          "reported_flag": "within_range"
+        },
+        {
+          "test_id": "CBC_PLT",
+          "test_name": "Platelet Count",
+          "value": 410000,
+          "unit": "cells/uL",
+          "reference_range_id": "RR_PLT_ADULT",
+          "reported_flag": "above_range"
+        },
+        {
+          "test_id": "THY_TSH",
+          "test_name": "TSH",
+          "value": 2.1,
+          "unit": "mIU/L",
+          "reference_range_id": "RR_TSH_ADULT",
+          "reported_flag": "within_range"
+        },
+        {
+          "test_id": "BIO_GLU",
+          "test_name": "Fasting Glucose",
+          "value": 108,
+          "unit": "mg/dL",
+          "reference_range_id": "RR_GLU_FASTING",
+          "reported_flag": "above_range"
+        }
+      ]
+    }
+  ]
+}
