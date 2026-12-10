@@ -273,6 +273,15 @@ class IntentDetectionService:
 
         # A report ID identifies the data; it does not imply a switch command.
         intent = self.detect_intent(text)
+        # Short requests such as 'TSH report value' are valid value queries.
+        # Keep explicit range, safety, and summary intents ahead of this rule.
+        if (
+            test_names
+            and intent in ("UNKNOWN", "TEST_DEFINITION")
+            and re.search(r"\b(?:values?|results?|levels?)\b", normalized)
+            and not re.search(r"\b(?:mean|meaning|explain|why|range|thresholds?)\b", normalized)
+        ):
+            intent = "TEST_VALUE"
         if intent == "UNKNOWN" and report_id and not test_names:
             intent = "CHANGE_REPORT"
         if self.detect_follow_up(text, context) and intent in (
